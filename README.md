@@ -24,7 +24,7 @@ Tidak perlu instalasi atau server. Koneksi internet dibutuhkan untuk memuat libr
 
 ## Link Demo
 
-- Demo (Cloudflare): https://lunasin.heinrichraxwell.my.id
+- Demo (Cloudflare Pages): https://lunasin-1k3.pages.dev (domain kustom: https://lunasin.heinrichraxwell.my.id)
 - Video demo: *(isi link YouTube di sini)*
 
 ## Screenshot
