@@ -55,36 +55,50 @@
   <!-- ===================================================================== -->
   <!--  LAYAR LOGIN (simulasi)                                               -->
   <!-- ===================================================================== -->
-  <div id="login-screen" class="fixed inset-0 z-[60] lg:grid-cols-2 bg-white dark:bg-slate-950 overflow-y-auto" role="region" aria-label="Masuk ke Lunasin">
-    <!-- Panel brand (desktop) -->
-    <div class="hidden lg:flex relative flex-col justify-between p-12 xl:p-16 brand-panel overflow-hidden">
-      <div class="relative flex items-center gap-3">
-        <span class="logo-mark logo-mark-light" aria-hidden="true"><i class="fa-solid fa-wallet"></i></span>
-        <span class="font-display text-2xl font-bold tracking-tight">Lunasin</span>
-      </div>
-      <div class="relative max-w-lg">
-        <h1 class="font-display text-4xl xl:text-5xl font-semibold tracking-tight leading-[1.1]">Satu tempat untuk semua tagihan rutin.</h1>
-        <p class="mt-5 text-brand-50/90 text-lg">Bayar listrik, air, internet, biaya kuliah, sampai isi pulsa. Pilih Virtual Account, QRIS, atau teller, lalu simpan struknya.</p>
-        <ul class="mt-10 space-y-3 text-sm text-brand-50/90">
-          <li class="flex gap-3"><i class="fa-solid fa-circle-check text-brand-200 mt-0.5" aria-hidden="true"></i>Cek tagihan dengan nomor pelanggan, NIM, atau kode tagihan</li>
-          <li class="flex gap-3"><i class="fa-solid fa-circle-check text-brand-200 mt-0.5" aria-hidden="true"></i>Bayar lewat Virtual Account, QRIS, teller, atau saldo</li>
-          <li class="flex gap-3"><i class="fa-solid fa-circle-check text-brand-200 mt-0.5" aria-hidden="true"></i>Struk bisa dicetak atau diunduh sebagai PDF</li>
-        </ul>
-      </div>
-      <p class="relative text-xs text-brand-50/70">© 2026 Lunasin · Aplikasi simulasi untuk tugas Pemrograman Web 2. Tidak memproses uang sungguhan.</p>
-    </div>
-
-    <!-- Form login -->
-    <div class="flex items-center justify-center p-6 sm:p-12 min-h-full">
-      <div class="w-full max-w-md">
-        <div class="flex lg:hidden items-center gap-3 mb-8">
-          <span class="logo-mark" aria-hidden="true"><i class="fa-solid fa-wallet"></i></span>
+  <div id="login-screen" class="fixed inset-0 z-[60] bg-white dark:bg-slate-950 overflow-y-auto" role="region" aria-label="Masuk ke Lunasin">
+    <!-- Sisi merek: hero (ponsel) / panel (desktop) -->
+    <aside class="login-hero">
+      <div class="login-hero-inner">
+        <div class="flex items-center gap-3">
+          <span class="logo-mark logo-mark-light" aria-hidden="true"><i class="fa-solid fa-wallet"></i></span>
           <span class="font-display text-2xl font-bold tracking-tight">Lunasin</span>
         </div>
-        <h2 class="font-display text-3xl font-semibold tracking-tight">Selamat datang</h2>
-        <p class="mt-2 text-slate-500 dark:text-slate-400">Masuk untuk mulai membayar tagihan Anda.</p>
+        <div class="login-pitch">
+          <h1 class="font-display tracking-tight">Semua tagihan, lunas dalam satu tempat.</h1>
+          <p>Listrik, air, internet, biaya kuliah, dan pulsa. Bayar lewat Virtual Account, QRIS, atau teller.</p>
+        </div>
+        <div class="login-showcase" aria-hidden="true">
+          <div class="login-logos">
+            <span><img src="assets/logos/telkomsel.svg" alt=""></span>
+            <span><img src="assets/logos/bca.svg" alt=""></span>
+            <span><img src="assets/logos/qris.svg" alt=""></span>
+            <span><img src="assets/logos/mandiri.svg" alt=""></span>
+            <span><img src="assets/logos/xl.svg" alt=""></span>
+            <span><img src="assets/logos/bni.svg" alt=""></span>
+          </div>
+          <div class="login-receipt">
+            <div class="flex items-center justify-between"><b>Token Listrik PLN</b><span class="login-ok"><i class="fa-solid fa-check"></i> Lunas</span></div>
+            <p class="login-rc-row"><span>Pelanggan</span><span class="font-mono">5311 2345 6789</span></p>
+            <p class="login-rc-row"><span>Metode</span><span>QRIS</span></p>
+            <p class="login-rc-total"><span>Total</span><b>Rp232.500</b></p>
+          </div>
+        </div>
+        <ul class="login-points">
+          <li><i class="fa-solid fa-bolt" aria-hidden="true"></i>Cek tagihan pakai nomor pelanggan, NIM, atau kode</li>
+          <li><i class="fa-solid fa-qrcode" aria-hidden="true"></i>QRIS dengan hitung mundur 5 menit</li>
+          <li><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>Struk bisa dicetak atau diunduh PDF</li>
+        </ul>
+        <p class="login-foot">© 2026 Lunasin · Aplikasi simulasi untuk tugas Pemrograman Web 2. Tidak memproses uang sungguhan.</p>
+      </div>
+    </aside>
 
-        <form id="login-form" class="mt-8 space-y-5" novalidate>
+    <!-- Form masuk -->
+    <main class="login-side">
+      <div class="login-card">
+        <h2 class="font-display text-3xl font-bold tracking-tight">Selamat datang</h2>
+        <p class="mt-1.5 text-slate-500 dark:text-slate-400">Masuk untuk mulai membayar tagihan.</p>
+
+        <form id="login-form" class="mt-7 space-y-4" novalidate>
           <div>
             <label for="login-email" class="field-label">Email</label>
             <div class="field-wrap">
@@ -103,16 +117,16 @@
             <p id="login-password-msg" class="field-hint" data-hint=""></p>
           </div>
           <button type="submit" class="btn btn-primary btn-lg w-full"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Masuk</button>
-          <div class="relative text-center text-xs text-slate-500 before:absolute before:inset-x-0 before:top-1/2 before:h-px before:bg-slate-200 dark:before:bg-slate-800"><span class="relative bg-white dark:bg-slate-950 px-3">atau</span></div>
-          <button type="button" id="login-demo" class="btn btn-ghost btn-lg w-full"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i> Masuk dengan Akun Demo</button>
+          <div class="login-or"><span>atau</span></div>
+          <button type="button" id="login-demo" class="btn btn-ghost btn-lg w-full"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i> Coba dengan Akun Demo</button>
         </form>
 
-        <div class="mt-8 rounded-2xl bg-brand-50 dark:bg-brand-500/10 border border-brand-100 dark:border-brand-500/20 p-4 text-sm">
-          <p class="font-semibold text-brand-800 dark:text-brand-200"><i class="fa-solid fa-circle-info mr-1.5" aria-hidden="true"></i>Login simulasi</p>
-          <p class="mt-1 text-brand-900/80 dark:text-brand-100/80">Gunakan <code class="font-mono">demo@lunasin.id</code> / <code class="font-mono">bayar123</code>, atau email apa pun dengan kata sandi minimal 6 karakter.</p>
+        <div class="login-note">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          <p><b>Login simulasi.</b> Pakai <code class="font-mono">demo@lunasin.id</code> / <code class="font-mono">bayar123</code>, atau email apa pun dengan kata sandi minimal 6 karakter.</p>
         </div>
       </div>
-    </div>
+    </main>
   </div>
 
   <!-- ===================================================================== -->
@@ -667,12 +681,13 @@
 
     <!-- Navigasi bawah (mobile) -->
     <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 pb-[env(safe-area-inset-bottom)]" aria-label="Navigasi utama (mobile)">
-      <ul class="grid grid-cols-5" role="list">
+      <ul class="grid grid-cols-6" role="list">
         <li><a href="#/dashboard" class="bottom-link" data-nav="dashboard"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Beranda</span></a></li>
         <li><a href="#/tagihan" class="bottom-link" data-nav="tagihan"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i><span>Tagihan</span></a></li>
         <li><a href="#/spp" class="bottom-link" data-nav="spp"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Kuliah</span></a></li>
         <li><a href="#/pulsa" class="bottom-link" data-nav="pulsa"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i><span>Pulsa</span></a></li>
         <li><a href="#/riwayat" class="bottom-link" data-nav="riwayat"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>Riwayat</span></a></li>
+        <li><a href="#/lainnya" class="bottom-link" data-nav="lainnya"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Lainnya</span></a></li>
       </ul>
     </nav>
   </div>

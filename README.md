@@ -31,6 +31,7 @@ Tidak perlu instalasi atau server. Koneksi internet dibutuhkan untuk memuat libr
 
 | Desktop | Mobile |
 |---|---|
+| ![Login desktop](screenshots/desktop-login.png) | ![Login mobile](screenshots/mobile-login.png) |
 | ![Beranda desktop](screenshots/desktop-beranda.png) | ![Beranda mobile](screenshots/mobile-beranda.png) |
 | ![Bayar tagihan desktop](screenshots/desktop-tagihan.png) | ![Bayar tagihan mobile](screenshots/mobile-tagihan.png) |
 | ![Biaya kuliah desktop](screenshots/desktop-spp.png) | ![QRIS mobile](screenshots/mobile-qris.png) |
