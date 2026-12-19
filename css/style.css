@@ -211,7 +211,7 @@ a, button { transition: color .15s, background-color .15s, border-color .15s, bo
 .chip:hover { border-color: var(--brand-500); color: var(--brand-700); background: var(--brand-50); }
 .dark .chip { border-color: #334155; color: #cbd5e1; }
 .dark .chip:hover { background: rgba(37,99,168,.1); color: var(--brand-200); }
-.chip .chip-tag { font-family: 'Figtree', sans-serif; font-size: .65rem; color: var(--muted); }
+.chip .chip-tag { font-family: 'Figtree', sans-serif; font-size: .72rem; color: var(--muted); }
 
 /* ---------------------------------------------------------------------------
  *  6. Field / form
@@ -959,7 +959,7 @@ body:has(#view-dashboard:not([hidden])) .crumbbar { display: none; }
 }
 
 /* ===== Ponsel: urutan beranda (saldo, layanan, promo) ===== */
-.bottom-link { font-size: .68rem; }
+.bottom-link { font-size: .7rem; }
 @media (max-width: 1023px) {
   #view-dashboard:not([hidden]) { display: flex; flex-direction: column; gap: 1.25rem; }
   #view-dashboard > .home-top { display: contents; }
