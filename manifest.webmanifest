@@ -1,0 +1,16 @@
+{
+  "name": "Lunasin — Bayar Tagihan & Isi Pulsa",
+  "short_name": "Lunasin",
+  "description": "Bayar tagihan listrik, air, internet, seminar, SPP, dan isi pulsa dalam satu tempat (simulasi).",
+  "start_url": "./#/dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f6fb",
+  "theme_color": "#1d4f88",
+  "lang": "id",
+  "icons": [
+    {"src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -4,9 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Lunasin — aplikasi web simulasi pembayaran tagihan multi-layanan (PLN, PDAM, Internet, Seminar, Biaya Kuliah) dan pengisian pulsa & paket data.">
-  <meta name="theme-color" content="#0f2540">
+  <meta name="theme-color" content="#1d4f88">
   <title>Lunasin — Bayar Tagihan & Isi Pulsa</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d9488'/%3E%3Cpath d='M24 16v32h18' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
 
   <!-- Mencegah kedipan tema: set kelas dark sebelum halaman dirender -->
   <script>
@@ -60,7 +64,7 @@
     <aside class="login-hero">
       <div class="login-hero-inner">
         <div class="flex items-center gap-3">
-          <span class="logo-mark logo-mark-light" aria-hidden="true"><i class="fa-solid fa-wallet"></i></span>
+          <span class="logo-tile logo-tile-lg" aria-hidden="true"><img src="assets/icons/logo-mark.png" alt="" width="40" height="40"></span>
           <span class="font-display text-2xl font-bold tracking-tight">Lunasin</span>
         </div>
         <div class="login-pitch">
@@ -139,7 +143,7 @@
       <div class="head-top">
         <div class="wrap head-row">
           <a href="#/dashboard" class="brand" aria-label="Lunasin, ke Beranda">
-            <span class="logo-mark logo-mark-sm" aria-hidden="true"><i class="fa-solid fa-wallet"></i></span>
+            <span class="logo-tile" aria-hidden="true"><img src="assets/icons/logo-mark.png" alt="" width="28" height="28"></span>
             <span class="brand-name">Lunasin</span>
           </a>
           <button type="button" class="search-bar" id="open-palette" aria-label="Cari layanan, tagihan, atau transaksi (Ctrl+K)">
