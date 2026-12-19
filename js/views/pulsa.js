@@ -15,6 +15,7 @@ const Pulsa = {
   ready: false,
 
   init() {
+    document.addEventListener('voucher:change', () => { if (document.getElementById('pulsa-preview')) this.renderPreview(); });
     const input = document.getElementById('phone-input');
     const form = document.getElementById('pulsa-form');
 
@@ -280,6 +281,8 @@ const Pulsa = {
       ${row('Biaya admin', 'Gratis')}
       ${vch.html}
       <div class="summary-total"><dt>Total bayar</dt><dd>${pr ? Utils.rupiah(pr.price - vch.discount) : 'Rp0'}</dd></div>`;
+    const vbox = document.getElementById('pulsa-voucher');
+    if (vbox) vbox.innerHTML = pr ? Extras.voucherBox(pr.kind === 'paket' ? 'paket' : 'pulsa', pr.price, 0) : '';
     MobileBar.update('pulsa', {
       label: pr ? `${pv ? pv.name + ' · ' : ''}${pr.name}` : 'Belum ada pilihan',
       total: pr ? Utils.rupiah(pr.price - vch.discount) : 'Pilih produk dulu',

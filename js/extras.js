@@ -103,6 +103,76 @@ const Extras = {
     return { discount: p.discount, html: `<div><dt>Voucher ${Utils.escape(p.voucher.code)}</dt><dd class="text-emerald-600 dark:text-emerald-400">−${Utils.rupiah(p.discount)}</dd></div>` };
   },
 
+  /**
+   * Kotak "Kode voucher" untuk form pembayaran. Menampilkan voucher terpasang (bisa dilepas),
+   * kolom kode, dan voucher yang sudah diklaim sebagai pilihan cepat.
+   */
+  voucherBox(category, amount, fee) {
+    const vs = Store.state.vouchers || { claimed: [], active: null };
+    const act = VOUCHERS.find((v) => v.id === vs.active && (vs.claimed || []).includes(v.id));
+    const cur = this.discountFor({ category, amount, fee });
+    const msg = this._vmsg; this._vmsg = '';
+    const chips = (vs.claimed || []).map((id) => VOUCHERS.find((v) => v.id === id)).filter((v) => v && (!act || v.id !== act.id))
+      .map((v) => `<button type="button" class="vchip" data-vact="pick" data-id="${v.id}"><i class="fa-solid fa-ticket" aria-hidden="true"></i>${Utils.escape(v.code)}</button>`).join('');
+    const state = cur.discount
+      ? `<div class="vapplied"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><b>${Utils.escape(cur.voucher.code)}</b> terpasang, hemat ${Utils.rupiah(cur.discount)}</span><button type="button" class="vlink" data-vact="clear">Lepas</button></div>`
+      : act ? `<div class="vnote"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span><b>${Utils.escape(act.code)}</b> terpasang tetapi belum berlaku di sini: ${Utils.escape(this.whyNot(act, category, amount))}</span><button type="button" class="vlink" data-vact="clear">Lepas</button></div>` : '';
+    return `<div class="vbox" data-vbox data-cat="${category}" data-amt="${amount}">
+      <label class="vlabel" for="vbox-code"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Kode voucher</label>
+      <div class="vrow"><input id="vbox-code" class="field" data-vinput maxlength="16" autocomplete="off" autocapitalize="characters" placeholder="Contoh: LUNAS10" aria-describedby="vbox-msg"><button type="button" class="btn btn-primary" data-vact="apply">Pakai</button></div>
+      <p id="vbox-msg" class="vmsg ${msg ? 'is-err' : ''}" role="status">${Utils.escape(msg || '')}</p>
+      ${state}
+      ${chips ? `<div class="vchips"><span class="text-xs text-slate-500">Voucher saya:</span>${chips}</div>` : ''}
+    </div>`;
+  },
+
+  /** Alasan sebuah voucher belum berlaku untuk order ini (teks singkat), atau '' bila berlaku. */
+  whyNot(v, category, amount) {
+    if (v.cats && !v.cats.includes(category)) return 'khusus ' + v.cats.map((c) => (CATEGORIES[c] ? CATEGORIES[c].label : c)).join(', ') + '.';
+    if (amount < v.min) return 'minimal tagihan ' + Utils.rupiah(v.min) + '.';
+    return '';
+  },
+
+  /** Pakai kode yang diketik: klaim otomatis bila gratis, lalu pasang jika memenuhi syarat. */
+  applyCode(raw, category, amount) {
+    const code = String(raw || '').trim().toUpperCase();
+    const fail = (m) => { this._vmsg = m; this.refreshVoucherViews(); };
+    if (!code) return fail('Masukkan kode voucher dulu.');
+    const v = VOUCHERS.find((x) => x.code === code);
+    if (!v) return fail(`Kode "${code}" tidak dikenal.`);
+    const vs = Store.state.vouchers;
+    if ((vs.used || []).some((u) => u.id === v.id) && !(vs.claimed || []).includes(v.id)) return fail(`Voucher ${v.code} sudah pernah dipakai.`);
+    if (!(vs.claimed || []).includes(v.id)) {
+      if (v.cost > 0) return fail(`Voucher ${v.code} perlu ${v.cost} poin. Klaim dulu di menu Voucher & Poin.`);
+      Store.update((s) => { s.vouchers.claimed.push(v.id); });
+    }
+    const why = this.whyNot(v, category, amount);
+    if (why) return fail(`${v.code} belum berlaku: ${why}`);
+    Store.update((s) => { s.vouchers.active = v.id; });
+    Toast.show('success', 'Voucher dipakai', `${v.title} diterapkan.`, 2500);
+    this.refreshVoucherViews();
+  },
+
+  /** Minta semua form pembayaran menggambar ulang ringkasan (diskon dan total). */
+  refreshVoucherViews() { document.dispatchEvent(new CustomEvent('voucher:change')); },
+
+  initVoucherBox() {
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('[data-vact]'); if (!el) return;
+      const box = el.closest('[data-vbox]'); if (!box) return;
+      const act = el.dataset.vact;
+      if (act === 'apply') this.applyCode(box.querySelector('[data-vinput]').value, box.dataset.cat, Number(box.dataset.amt));
+      else if (act === 'pick') this.applyCode(VOUCHERS.find((v) => v.id === el.dataset.id)?.code, box.dataset.cat, Number(box.dataset.amt));
+      else if (act === 'clear') { Store.update((s) => { s.vouchers.active = null; }); this.refreshVoucherViews(); }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' || !e.target.matches?.('[data-vinput]')) return;
+      e.preventDefault();
+      const box = e.target.closest('[data-vbox]');
+      this.applyCode(e.target.value, box.dataset.cat, Number(box.dataset.amt));
+    });
+  },
+
   /** Dipanggil Payment.record setiap kali transaksi tersimpan. */
   onRecorded(tx) {
     if (tx.status === 'success') {
@@ -281,6 +351,7 @@ const Extras = {
       }
     });
     // klik umum (delegasi) untuk seluruh halaman tambahan
+    this.initVoucherBox();
     main.addEventListener('click', (e) => this.onClick(e));
     main.addEventListener('submit', (e) => this.onSubmit(e));
     main.addEventListener('change', (e) => this.onChange(e));

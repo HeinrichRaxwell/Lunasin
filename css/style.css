@@ -990,3 +990,16 @@ body:has(#view-dashboard:not([hidden])) .crumbbar { display: none; }
 .home-banner .banner-ctl{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(to top,rgba(8,21,35,.45),transparent);padding:.85rem 1.5rem}
 .home-banner .promo-slide{padding-bottom:3.5rem}
 @media (min-width:1024px){.home-banner .promo-slide{padding-bottom:4rem}}
+
+/* Kotak kode voucher di form pembayaran */
+.vbox{margin-top:1rem;padding:1rem;border:1px dashed #b9d4f1;border-radius:1rem;background:#f7fafe}
+.dark .vbox{background:rgba(255,255,255,.03);border-color:#2b4a70}
+.vlabel{display:block;font-size:.8rem;font-weight:700;margin-bottom:.45rem}
+.vrow{display:flex;gap:.5rem}.vrow .field{flex:1;min-width:0;text-transform:uppercase;font-family:'IBM Plex Mono',monospace}
+.vmsg{min-height:1.1rem;margin-top:.4rem;font-size:.8rem;color:#556070}.vmsg.is-err{color:#b91c1c}
+.vapplied,.vnote{display:flex;align-items:center;gap:.5rem;margin-top:.55rem;padding:.55rem .75rem;border-radius:.75rem;font-size:.82rem}
+.vapplied{background:#ecfdf5;color:#065f46}.vnote{background:#fffbeb;color:#92400e}
+.vapplied span,.vnote span{flex:1}.vlink{font-weight:700;text-decoration:underline;font-size:.8rem}
+.vchips{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.6rem}
+.vchip{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .65rem;border-radius:999px;border:1px solid #b9d4f1;background:#fff;font-size:.78rem;font-weight:700;color:#1d4f88}
+.vchip:hover{background:#f0f6fd}

@@ -16,6 +16,10 @@ const Spp = {
   codeItem: null,        // hasil pencarian kode tagihan
 
   init() {
+    document.addEventListener('voucher:change', () => {
+      if (document.getElementById('spp-summary') && document.getElementById('spp-summary').offsetParent) this.renderSummary();
+      if (this.codeItem && document.getElementById('code-pay-btn')) this.renderCode(true);
+    });
     // Tab NIM / Kode tagihan
     initTabs(document.getElementById('spp-tabs'), (tab) => {
       const nim = tab.dataset.mode === 'nim';
@@ -290,7 +294,8 @@ const Spp = {
         </dl>
       </div>
       <div class="card">
-        <h2 class="section-title mb-4">Metode Pembayaran</h2>
+        ${chosen.length ? Extras.voucherBox('spp', subtotal, fee) : ''}
+        <h2 class="section-title mt-5 mb-4">Metode Pembayaran</h2>
         <div id="spp-methods"></div>
         <button type="button" class="btn btn-primary btn-lg w-full mt-5" id="spp-pay-btn" ${chosen.length ? '' : 'aria-disabled="true"'}><i class="fa-solid fa-lock" aria-hidden="true"></i> Bayar ${chosen.length ? Utils.rupiah(subtotal + fee - vchB.discount) : 'Sekarang'}</button>
       </div>`;
@@ -419,9 +424,10 @@ const Spp = {
           ${vchS.html}
           <div class="summary-total"><dt>Total</dt><dd>${Utils.rupiah(total - vchS.discount)}</dd></div>
         </dl>
+        ${Extras.voucherBox('spp', item.amount, ADMIN_FEE.spp)}
         <h2 class="section-title mt-5 mb-3">Metode Pembayaran</h2>
         <div id="code-methods"></div>
-        <button type="button" class="btn btn-primary btn-lg w-full mt-5" id="code-pay-btn"><i class="fa-solid fa-lock" aria-hidden="true"></i> Bayar ${Utils.rupiah(total)}</button>
+        <button type="button" class="btn btn-primary btn-lg w-full mt-5" id="code-pay-btn"><i class="fa-solid fa-lock" aria-hidden="true"></i> Bayar ${Utils.rupiah(total - vchS.discount)}</button>
       </div>`;
     const methods = document.getElementById('code-methods');
     Payment.renderMethods(methods, 'code-method');

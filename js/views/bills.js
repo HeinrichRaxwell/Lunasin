@@ -27,6 +27,7 @@ const Bills = {
     this.counter = document.getElementById('bill-id-count');
     this.result = document.getElementById('bill-result');
 
+    document.addEventListener('voucher:change', () => { if (this.current && this.result.querySelector('#bill-pay-btn')) this.renderBill(true); });
     this.tabs = initTabs(document.getElementById('bill-tabs'), (tab) => this.setCategory(tab.dataset.cat));
 
     // Validasi real-time saat mengetik
@@ -231,6 +232,7 @@ const Bills = {
               <p class="text-sm text-emerald-700/90 dark:text-emerald-300/80">Tidak perlu membayar lagi. ${bill.paidAt ? 'Dibayar pada ' + Utils.dateTime(bill.paidAt) + '.' : 'Pembayaran tercatat di Riwayat Transaksi.'}</p>
             </div>
           </div>` : `
+          ${Extras.voucherBox(this.cat, bill.amount + bill.penalty, fee)}
           <div>
             <h3 class="section-title mb-3">Metode Pembayaran</h3>
             <div id="bill-methods"></div>
