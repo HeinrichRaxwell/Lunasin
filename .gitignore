@@ -1,0 +1,14 @@
+# Catatan pribadi / bahan video, tidak ikut repo
+docs/
+
+# Editor, OS, tooling
+.vscode/
+.idea/
+.claude/
+.agents/
+.rtk/
+.DS_Store
+Thumbs.db
+node_modules/
+*.zip
+*.log
