@@ -96,6 +96,13 @@ const Extras = {
     return d > 0 ? { discount: d, voucher: v } : none;
   },
 
+  /** Baris ringkasan voucher untuk form pembayaran: { html, discount }. Kosong bila tidak ada voucher yang memenuhi syarat. */
+  voucherRow(category, amount, fee) {
+    const p = this.discountFor({ category, amount, fee });
+    if (!p.discount) return { html: '', discount: 0 };
+    return { discount: p.discount, html: `<div><dt>Voucher ${Utils.escape(p.voucher.code)}</dt><dd class="text-emerald-600 dark:text-emerald-400">−${Utils.rupiah(p.discount)}</dd></div>` };
+  },
+
   /** Dipanggil Payment.record setiap kali transaksi tersimpan. */
   onRecorded(tx) {
     if (tx.status === 'success') {

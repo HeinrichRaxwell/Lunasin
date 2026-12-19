@@ -62,6 +62,7 @@ const Account = {
       });
       if (!ok) return;
       Store.reset();
+      App.setSession(false);
       location.hash = '#/dashboard';
       location.reload();
     });

@@ -46,9 +46,14 @@ const App = {
       if (!Store.state.theme) this.applyTheme(e.matches, false);
     });
 
-    if (Store.state.user) this.enterApp();
+    // Sesi hanya berlaku selama tab/browser terbuka (sessionStorage): membuka web lagi selalu mulai dari halaman masuk.
+    if (Store.state.user && this.hasSession()) this.enterApp();
     else this.showLogin();
   },
+
+  SESSION_KEY: 'lunasin:session',
+  hasSession() { try { return sessionStorage.getItem(this.SESSION_KEY) === '1'; } catch { return false; } },
+  setSession(on) { try { on ? sessionStorage.setItem(this.SESSION_KEY, '1') : sessionStorage.removeItem(this.SESSION_KEY); } catch { /* mode privat */ } },
 
   /** Menu dropdown di header (Fitur lainnya, akun): buka/tutup, Esc, klik luar. */
   initMenus() {
@@ -66,6 +71,20 @@ const App = {
         menu.hidden = !open;
         btn.setAttribute('aria-expanded', String(open));
         if (open) menu.querySelector('a, button')?.focus({ preventScroll: true });
+      });
+      // Navigasi papan ketik: ↓/↑ pindah item, Home/End ke ujung, Esc menutup dan mengembalikan fokus ke tombol
+      const items = () => [...menu.querySelectorAll('a, button')].filter((el) => !el.disabled);
+      btn.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+        e.preventDefault();
+        if (menu.hidden) btn.click();
+        else (e.key === 'ArrowDown' ? items()[0] : items().at(-1))?.focus();
+      });
+      menu.addEventListener('keydown', (e) => {
+        const list = items(), i = list.indexOf(document.activeElement);
+        const to = { ArrowDown: (i + 1) % list.length, ArrowUp: (i - 1 + list.length) % list.length, Home: 0, End: list.length - 1 }[e.key];
+        if (to !== undefined) { e.preventDefault(); list[to].focus(); }
+        else if (e.key === 'Escape') { closeAll(); btn.focus(); }
       });
     });
     document.addEventListener('click', (e) => {
@@ -162,6 +181,7 @@ const App = {
         };
       });
       pass.value = '';
+      this.setSession(true);
       this.enterApp();
       Toast.show('success', `Selamat datang, ${name}!`, 'Anda berhasil masuk ke Lunasin.');
     });
@@ -191,10 +211,23 @@ const App = {
   },
 
   async logout() {
-    const ok = await Modal.confirm({ title: 'Keluar dari Lunasin?', icon: 'fa-arrow-right-from-bracket', confirmText: 'Keluar', message: 'Riwayat transaksi tetap tersimpan di perangkat ini.' });
+    let wipe = false;
+    const track = (e) => { if (e.target.id === 'logout-wipe') wipe = e.target.checked; };
+    document.addEventListener('change', track);
+    const ok = await Modal.confirm({
+      title: 'Keluar dari Lunasin?',
+      icon: 'fa-arrow-right-from-bracket',
+      confirmText: 'Keluar',
+      message: `Sesi Anda akan diakhiri. Saldo dan riwayat transaksi tetap tersimpan di perangkat ini.
+        <label class="mt-3 flex items-start gap-2 text-sm cursor-pointer"><input type="checkbox" id="logout-wipe" class="mt-1"> <span>Hapus juga semua data di perangkat ini (saldo, riwayat, voucher, pengaturan).</span></label>`,
+    });
+    document.removeEventListener('change', track);
     if (!ok) return;
-    Store.update((s) => { s.user = null; });
+    this.setSession(false);
     Modal.closeAll?.();
+    history.replaceState(null, '', location.pathname);   // buang #/rute agar login berikutnya mulai dari Beranda
+    if (wipe) { Store.reset(); location.reload(); return; }
+    Store.update((s) => { s.user = null; });
     this.showLogin();
     Toast.show('info', 'Anda telah keluar', 'Sampai jumpa lagi!');
   },

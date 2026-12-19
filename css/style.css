@@ -890,7 +890,7 @@ body:has(#view-dashboard:not([hidden])) .crumbbar { display: none; }
 @media (max-width: 1023px) { .home-banner { min-height: 0; } .home-banner #promo-track { min-height: 11.5rem; } .home-banner .promo-slide { padding: 1.25rem; } .home-banner .promo-slide p.text-xl { font-size: 1.3rem; } }
 
 /* ---- Voucher berbentuk tiket + latar bermotif ---- */
-.x-voucher { position: relative; display: flex; align-items: stretch; gap: 0; padding: 0; border: 0; background: none; filter: drop-shadow(0 6px 10px rgba(15,37,64,.14)); }
+.x-voucher { position: relative; display: flex; align-items: stretch; gap: 0; padding: 0; border: 0; background: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.14)); }
 .x-voucher.is-active { border: 0; background: none; filter: drop-shadow(0 8px 14px rgba(37,99,168,.35)); }
 .x-v-stub { position: relative; overflow: hidden; flex: 0 0 6.75rem; display: grid; place-content: center; gap: .15rem; text-align: center; padding: 1rem .5rem; color: #fff; border-radius: 1rem 0 0 1rem; background: radial-gradient(circle at 20% 0%, rgba(248,199,143,.35), transparent 55%), linear-gradient(160deg, #2a6db5, #0f2540); }
 .x-v-stub::before { content: ''; position: absolute; inset: 0; background: radial-gradient(rgba(255,255,255,.14) 1.2px, transparent 1.4px) 0 0 / 14px 14px; opacity: .7; }
@@ -908,7 +908,7 @@ body:has(#view-dashboard:not([hidden])) .crumbbar { display: none; }
 .x-balance > * { position: relative; z-index: 1; }
 
 /* ---- Banner promo beranda: gradien, motif titik, cahaya emas, ikon besar ---- */
-.home-banner .promo-slide { background: radial-gradient(circle at 88% 115%, rgba(248,199,143,.42), transparent 52%), linear-gradient(135deg, var(--promo, #1d4f88), color-mix(in srgb, var(--promo, #1d4f88) 55%, #081523)); isolation: isolate; }
+.home-banner .promo-slide { background: linear-gradient(135deg, var(--promo, #1d4f88), color-mix(in srgb, var(--promo, #1d4f88) 60%, #081523)); isolation: isolate; }
 .home-banner .promo-slide::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(rgba(255,255,255,.12) 1.3px, transparent 1.5px) 0 0 / 20px 20px; -webkit-mask-image: linear-gradient(100deg, transparent 20%, #000 100%); mask-image: linear-gradient(100deg, transparent 20%, #000 100%); }
 @media (min-width: 1024px) { .home-banner .promo-icon { width: 10rem; height: 10rem; right: 2.5rem; top: 50%; transform: translateY(-58%) rotate(-8deg); font-size: 4.75rem; border-radius: 2.4rem; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: var(--gold-soft); pointer-events: none; } }
 .x-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 32rem)); }
@@ -916,7 +916,7 @@ body:has(#view-dashboard:not([hidden])) .crumbbar { display: none; }
 /* ===== LOGIN: hero merek + kartu form ===== */
 #login-screen.is-open { display: grid; grid-template-columns: 1fr; align-content: start; background: #f2f6fb; }
 .dark #login-screen { background: #0b1220; }
-.login-hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(circle at 85% 8%, rgba(240,163,90,.32), transparent 42%), radial-gradient(circle at 5% 100%, rgba(58,127,196,.55), transparent 55%), linear-gradient(160deg, #1d4f88, #0f2540 70%); }
+.login-hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(165deg, #1d4f88, #12304f 75%); }
 .login-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(rgba(255,255,255,.11) 1.3px, transparent 1.5px) 0 0 / 22px 22px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); }
 .login-hero-inner { position: relative; display: flex; flex-direction: column; gap: 1.25rem; padding: 1.5rem 1.25rem 5.5rem; }
 .login-pitch h1 { font-size: 1.75rem; line-height: 1.15; font-weight: 800; max-width: 17ch; }
@@ -924,7 +924,7 @@ body:has(#view-dashboard:not([hidden])) .crumbbar { display: none; }
 .login-showcase { display: none; }
 .login-points, .login-foot { display: none; }
 .login-side { display: flex; justify-content: center; padding: 0 1rem 2rem; }
-.login-card { position: relative; width: 100%; max-width: 28rem; margin-top: -4rem; padding: 1.5rem 1.25rem; background: #fff; border: 1px solid var(--border); border-radius: 1.25rem; box-shadow: 0 18px 40px -16px rgba(15,37,64,.28); }
+.login-card { position: relative; width: 100%; max-width: 28rem; margin-top: -4rem; padding: 1.5rem 1.25rem; background: #fff; border: 1px solid var(--border); border-radius: 1.25rem; box-shadow: 0 18px 40px -16px rgba(0,0,0,.28); }
 .dark .login-card { background: #111a2b; }
 .login-or { position: relative; text-align: center; font-size: .75rem; color: #556070; }
 .login-or::before { content: ''; position: absolute; inset-inline: 0; top: 50%; height: 1px; background: var(--border); }
@@ -985,3 +985,8 @@ body:has(#view-dashboard:not([hidden])) .crumbbar { display: none; }
 .logo-tile{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:2.25rem;height:2.25rem;border-radius:.7rem;background:#fff;box-shadow:0 1px 2px rgba(11,29,51,.25)}
 .logo-tile img{width:78%;height:78%;object-fit:contain;display:block}
 .logo-tile-lg{width:2.75rem;height:2.75rem;border-radius:.85rem}
+
+/* Banner promo: kontrol melayang di atas slide (tanpa strip gelap terpisah) */
+.home-banner .banner-ctl{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(to top,rgba(8,21,35,.45),transparent);padding:.85rem 1.5rem}
+.home-banner .promo-slide{padding-bottom:3.5rem}
+@media (min-width:1024px){.home-banner .promo-slide{padding-bottom:4rem}}

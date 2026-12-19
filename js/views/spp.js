@@ -255,11 +255,12 @@ const Spp = {
     const unpaid = items.filter((i) => !this.isPaid(i));
     MobileBar.update('spp', unpaid.length ? {
       label: chosen.length ? `${chosen.length} cicilan dipilih` : 'Belum ada cicilan dipilih',
-      total: chosen.length ? Utils.rupiah(chosen.reduce((a, i) => a + i.amount, 0) + ADMIN_FEE.spp) : 'Pilih cicilan dulu',
+      total: chosen.length ? Utils.rupiah(chosen.reduce((a, i) => a + i.amount, 0) + ADMIN_FEE.spp - Extras.voucherRow('spp', chosen.reduce((a, i) => a + i.amount, 0), ADMIN_FEE.spp).discount) : 'Pilih cicilan dulu',
       target: '#spp-methods',
     } : null);
     const subtotal = chosen.reduce((a, i) => a + i.amount, 0);
     const fee = chosen.length ? ADMIN_FEE.spp : 0;
+    const vchB = chosen.length ? Extras.voucherRow('spp', subtotal, fee) : { html: '', discount: 0 };
 
     if (!unpaid.length) {
       box.innerHTML = `
@@ -284,13 +285,14 @@ const Spp = {
         <dl class="summary-list mt-3 border-t border-slate-100 dark:border-slate-800 pt-2">
           <div><dt>Subtotal</dt><dd>${Utils.rupiah(subtotal)}</dd></div>
           <div><dt>Biaya Admin</dt><dd>${fee ? Utils.rupiah(fee) : 'Rp0'}</dd></div>
-          <div class="summary-total"><dt>Total</dt><dd aria-live="polite">${Utils.rupiah(subtotal + fee)}</dd></div>
+          ${vchB.html}
+          <div class="summary-total"><dt>Total</dt><dd aria-live="polite">${Utils.rupiah(subtotal + fee - vchB.discount)}</dd></div>
         </dl>
       </div>
       <div class="card">
         <h2 class="section-title mb-4">Metode Pembayaran</h2>
         <div id="spp-methods"></div>
-        <button type="button" class="btn btn-primary btn-lg w-full mt-5" id="spp-pay-btn" ${chosen.length ? '' : 'aria-disabled="true"'}><i class="fa-solid fa-lock" aria-hidden="true"></i> Bayar ${chosen.length ? Utils.rupiah(subtotal + fee) : 'Sekarang'}</button>
+        <button type="button" class="btn btn-primary btn-lg w-full mt-5" id="spp-pay-btn" ${chosen.length ? '' : 'aria-disabled="true"'}><i class="fa-solid fa-lock" aria-hidden="true"></i> Bayar ${chosen.length ? Utils.rupiah(subtotal + fee - vchB.discount) : 'Sekarang'}</button>
       </div>`;
 
     const methods = document.getElementById('spp-methods');
@@ -408,12 +410,14 @@ const Spp = {
       return;
     }
     const total = item.amount + ADMIN_FEE.spp;
+    const vchS = Extras.voucherRow('spp', item.amount, ADMIN_FEE.spp);
     pay.innerHTML = `
       <div class="card">
         <dl class="summary-list">
           <div><dt>Tagihan</dt><dd>${Utils.rupiah(item.amount)}</dd></div>
           <div><dt>Biaya Admin</dt><dd>${Utils.rupiah(ADMIN_FEE.spp)}</dd></div>
-          <div class="summary-total"><dt>Total</dt><dd>${Utils.rupiah(total)}</dd></div>
+          ${vchS.html}
+          <div class="summary-total"><dt>Total</dt><dd>${Utils.rupiah(total - vchS.discount)}</dd></div>
         </dl>
         <h2 class="section-title mt-5 mb-3">Metode Pembayaran</h2>
         <div id="code-methods"></div>

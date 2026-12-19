@@ -270,6 +270,7 @@ const Pulsa = {
     const phone = this.phone();
     const pv = providers.find((p) => p.id === this.provider);
     const pr = this.product && !this.product.invalid ? this.product : null;
+    const vch = pr ? Extras.voucherRow(pr.kind === 'paket' ? 'paket' : 'pulsa', pr.price, 0) : { html: '', discount: 0 };
     const row = (k, v, muted) => `<div><dt>${k}</dt><dd class="${muted ? 'text-slate-400 font-normal' : ''}">${v}</dd></div>`;
     dl.innerHTML = `
       ${row('Nomor HP', phone ? `<span class="font-mono">${Utils.escape(phone.replace(/(\d{4})(?=\d)/g, '$1 '))}</span>` : '—', !phone)}
@@ -277,10 +278,11 @@ const Pulsa = {
       ${row('Produk', pr ? Utils.escape(pr.name) : '—', !pr)}
       ${pr?.kind === 'paket' ? row('Kuota', Utils.escape(pr.quota)) + row('Masa aktif', Utils.escape(pr.validity)) : ''}
       ${row('Biaya admin', 'Gratis')}
-      <div class="summary-total"><dt>Total bayar</dt><dd>${pr ? Utils.rupiah(pr.price) : 'Rp0'}</dd></div>`;
+      ${vch.html}
+      <div class="summary-total"><dt>Total bayar</dt><dd>${pr ? Utils.rupiah(pr.price - vch.discount) : 'Rp0'}</dd></div>`;
     MobileBar.update('pulsa', {
       label: pr ? `${pv ? pv.name + ' · ' : ''}${pr.name}` : 'Belum ada pilihan',
-      total: pr ? Utils.rupiah(pr.price) : 'Pilih produk dulu',
+      total: pr ? Utils.rupiah(pr.price - vch.discount) : 'Pilih produk dulu',
       target: '#pulsa-methods',
     });
     document.getElementById('pulsa-pay-btn').innerHTML = `<i class="fa-solid fa-lock" aria-hidden="true"></i> ${pr ? 'Bayar ' + Utils.rupiah(pr.price) : 'Bayar Sekarang'}`;

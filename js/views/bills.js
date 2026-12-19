@@ -188,7 +188,8 @@ const Bills = {
     const c = CATEGORIES[this.cat];
     const paid = this.isPaid(id, bill);
     const fee = ADMIN_FEE[this.cat];
-    const total = bill.amount + bill.penalty + fee;
+    const vch = Extras.voucherRow(this.cat, bill.amount + bill.penalty, fee);
+    const total = bill.amount + bill.penalty + fee - vch.discount;
     const days = Utils.daysUntil(bill.dueDate);
     const dueBadge = paid
       ? '<span class="badge badge-success"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Lunas</span>'
@@ -218,6 +219,7 @@ const Bills = {
           <div><dt>Tagihan Pokok</dt><dd>${Utils.rupiah(bill.amount)}</dd></div>
           <div><dt>Denda Keterlambatan</dt><dd class="${bill.penalty ? 'text-red-600' : ''}">${bill.penalty ? Utils.rupiah(bill.penalty) : 'Rp0'}</dd></div>
           <div><dt>Biaya Admin</dt><dd>${fee ? Utils.rupiah(fee) : 'Gratis'}</dd></div>
+          ${vch.html}
           <div class="summary-total"><dt>Total Bayar</dt><dd>${Utils.rupiah(total)}</dd></div>
         </dl>
 
